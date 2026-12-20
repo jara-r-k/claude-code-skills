@@ -1,6 +1,9 @@
 <!-- Generated: 2026-06-30 | Updated: 2026-09-27 -->
 
 # claude-code-skills
+<!-- schema_version: 1 -->
+
+Canonical instructions for this project, for every agent and provider. `CLAUDE.md` only imports this file (`@AGENTS.md`) and adds Claude-Code-only notes.
 
 ## Purpose
 
@@ -10,7 +13,7 @@ Public (MIT) repository of reusable Claude Code skills, agents, and example temp
 
 | File | Description |
 |------|-------------|
-| `CLAUDE.md` | Canonical conventions — skill/agent frontmatter format, success criteria, gotchas. Read before editing any skill or agent |
+| `CLAUDE.md` | Claude Code entry point: imports this file (`@AGENTS.md`) and adds the compaction note. The skill and agent formats, success criteria and gotchas are at the end of this file: read them before editing any skill or agent |
 | `README.md` | Public docs — skills/agents/examples tables, install commands, MCP requirements, CI summary |
 | `LICENSE` | MIT licence |
 | `.gitignore` | Ignores `.omc/`, `.claude/`, `.DS_Store`, and secret-bearing patterns (`.env*`, `*.pem`, `*.key`, `credentials.json`, …) |
@@ -33,7 +36,7 @@ Public (MIT) repository of reusable Claude Code skills, agents, and example temp
 ### Working In This Directory
 
 - Keep published content Markdown-only — no `package.json`, Makefile, or build output.
-- Follow `CLAUDE.md` for frontmatter and section rules; bump `metadata.version` on every functional skill change.
+- Follow the Skill Format and Agent Format sections at the end of this file for frontmatter and section rules; bump `metadata.version` on every functional skill change.
 - Conventional commits (`feat:`, `fix:`, `docs:`, `chore:`); Australian English (colour, behaviour, organise, licence as noun).
 - `/skill-compliance-checklist` only audits what it is pointed at: its `--all` scan covers `~/.claude/skills/`, `~/.claude/scheduled-tasks/`, and `.claude/agents/` — not this repo's `skills/`. Pass explicit paths (e.g. `skills/gmail-workflow/SKILL.md`).
 - Keep the README tables in sync when adding, renaming, or removing a skill, agent, or example.
@@ -70,3 +73,62 @@ Public (MIT) repository of reusable Claude Code skills, agents, and example temp
 - `~/projects/scripts/attention-collect.sh` (Attention Hub) — consumes `scripts/attention-check.sh`
 
 <!-- MANUAL: -->
+
+## Project rules and reference
+
+Moved here from `CLAUDE.md` on 2026-12-20, below the MANUAL marker so regeneration keeps it. Where code or other documents cite `CLAUDE.md` (a section, or a rule or gotcha by number), they mean this file.
+
+> **Root principles**: See /Users/jararokahrknowles/projects/AGENTS.md §1–4 (Think Before Coding, Simplicity First, Surgical Changes, Goal-Driven Execution). They apply here — especially §2 (skills should be minimal, not speculative) and §4 (validate against compliance checklist before publishing).
+
+## Skill Format
+
+Every SKILL.md requires YAML frontmatter:
+
+```yaml
+---
+name: kebab-case-name        # required, kebab-case only
+description: "< 1024 chars"  # required, no XML angle brackets
+license: MIT
+user-invocable: true|false
+metadata:
+  author: jara-r-k
+  version: X.Y.Z
+  based-on: "source reference"
+---
+```
+
+Body must be < 5,000 words. Include `## Error Handling` and `## Examples` sections. Include negative triggers (what the skill should NOT do).
+
+## Agent Format
+
+Agents use YAML frontmatter with `name`, `model` (Sonnet default), and `tools` list. Body describes methodology and output format.
+
+## Conventions
+
+- All skills must pass `/skill-compliance-checklist` before publishing
+- Kebab-case naming for all directories and skill names
+- Version bump in frontmatter on every functional change
+
+## Success Criteria Patterns
+
+| Task | Done when |
+|------|-----------|
+| New skill | SKILL.md has valid frontmatter, < 5K words, includes error handling + examples + negative triggers, CI passes |
+| Edit skill | Existing frontmatter preserved, version bumped, CI passes, compliance re-validated |
+| New agent | Frontmatter has name/model/tools, methodology section present, CI passes |
+| New example | SKILL.md + references/ dir, customisation guide in references, CI passes |
+
+## Gotchas & Failure Modes
+
+1. **Description > 1024 chars** — CI fails silently-ish. Check length before pushing.
+2. **XML angle brackets in description** — `<tool>` in description field breaks parsing. Use backticks in body, never in frontmatter description.
+3. **Non-kebab-case names** — CI rejects uppercase, underscores, spaces in `name:` field.
+4. **Word count creep** — Skills over 5,000 words fail CI. Split into skill + references/ if approaching limit.
+5. **Missing error handling section** — CI warns but doesn't fail. Include it anyway for compliance.
+6. **Frontmatter delimiter** — Must be exactly `---` on line 1. No leading whitespace.
+7. **Agent files skip word count** — CI only checks frontmatter for agents, not body length. Self-enforce.
+8. **Wiki raw/ safety** — This project is part of the ~/projects/ LLM Wiki. Never write to ~/projects/raw/ — that layer is human-curated and immutable. See /Users/jararokahrknowles/projects/AGENTS.md for the full wiki schema.
+
+## Wiki
+
+Project entity: [[entities/claude-code-skills]] in ~/projects/wiki/
