@@ -5,7 +5,7 @@ license: MIT
 user-invocable: true
 metadata:
   author: jara-r-k
-  version: 1.1.0
+  version: 1.1.1
   based-on: Anthropic Complete Guide to Building Skills (Jan 2026)
 ---
 
@@ -20,8 +20,10 @@ Validate any Claude Code skill against Anthropic's official guide. Run this befo
 Scan these locations for SKILL.md files:
 - `~/.claude/skills/*/SKILL.md` — global skills
 - `~/.claude/scheduled-tasks/*/SKILL.md` — scheduled task skills
-- `.claude/agents/*.md` — project-level agent skills
+- `.claude/agents/*.md` — project-level agents (not skills: mark the folder name, `SKILL.md` name and progressive disclosure rows N/A)
 - Any path the user specifies
+
+`--all` covers the first three only. Pass a path for skills kept anywhere else, such as a repository's own `skills/` folder.
 
 ### Step 2: Structural Check
 

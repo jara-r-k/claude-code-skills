@@ -22,7 +22,7 @@ band_for() {
   fi
 }
 
-# Helper: escape a string for JSON (handles quotes, backslashes, newlines)
+# Helper: escape a string for JSON (quotes, backslashes, newlines, tabs; other control characters go)
 json_escape() {
   local s="$1"
   s="${s//\\/\\\\}"
@@ -30,7 +30,7 @@ json_escape() {
   s="${s//$'\n'/\\n}"
   s="${s//$'\r'/}"
   s="${s//$'\t'/\\t}"
-  echo -n "$s"
+  printf '%s' "$s" | LC_ALL=C tr -d '\000-\037\177'
 }
 
 # Helper: emit one signal item
@@ -38,10 +38,11 @@ emit() {
   local id="$1" source="$2" title="$3" body="$4" score="$5"
   local band
   band="$(band_for "$score")"
-  local ebody etitle
+  local eid ebody etitle
+  eid="$(json_escape "$id")"
   etitle="$(json_escape "$title")"
   ebody="$(json_escape "$body")"
-  ITEMS+=("{\"id\":\"${id}\",\"source\":\"${source}\",\"project\":\"${PROJECT}\",\"title\":\"${etitle}\",\"body\":\"${ebody}\",\"score\":${score},\"band\":\"${band}\"}")
+  ITEMS+=("{\"id\":\"${eid}\",\"source\":\"${source}\",\"project\":\"${PROJECT}\",\"title\":\"${etitle}\",\"body\":\"${ebody}\",\"score\":${score},\"band\":\"${band}\"}")
 }
 
 # ─── Detector 1: Skills without evals ────────────────────────────────
@@ -69,11 +70,24 @@ detect_no_evals() {
   log "  Found $count skills without evals"
 }
 
+# Helper: when a skill's content last changed, in epoch seconds. AGENTS.md is a generated map, so it
+# does not count. Git's date is used where there is one: a fresh clone gives every file a new mtime.
+last_changed() {
+  local dir="$1" ts=""
+  if [[ -z "$(git -C "$dir" status --porcelain -- . ':(exclude)*AGENTS.md' 2>/dev/null)" ]]; then
+    ts=$(git -C "$dir" log -1 --format='%ct' -- . ':(exclude)*AGENTS.md' 2>/dev/null) || ts=""
+  fi
+  # Uncommitted edits, or not in git: newest mtime. GNU stat first (Linux), then BSD stat (macOS).
+  [[ -n "$ts" ]] || ts=$(find "$dir" -type f ! -name AGENTS.md -exec stat -c '%Y' {} + 2>/dev/null | sort -rn | head -1) || true
+  [[ -n "$ts" ]] || ts=$(find "$dir" -type f ! -name AGENTS.md -exec stat -f '%m' {} + 2>/dev/null | sort -rn | head -1) || true
+  echo "$ts"
+}
+
 # ─── Detector 2: Skill age (stale skills) ────────────────────────────
 detect_stale_skills() {
   log "Checking skill staleness..."
   local skills_dir="$PROJECT_ROOT/skills"
-  [[ -d "$skills_dir" ]] || return
+  [[ -d "$skills_dir" ]] || return 0
 
   local now
   now=$(date +%s)
@@ -83,13 +97,8 @@ detect_stale_skills() {
     local name
     name="$(basename "$skill_dir")"
 
-    # Find most recently modified file in the skill directory
-    local latest_mod=""
-    # Try GNU stat first (Linux), then BSD stat (macOS)
-    latest_mod=$(find "$skill_dir" -type f -exec stat -c '%Y' {} + 2>/dev/null | sort -rn | head -1) || true
-    if [[ -z "$latest_mod" ]]; then
-      latest_mod=$(find "$skill_dir" -type f -exec stat -f '%m' {} + 2>/dev/null | sort -rn | head -1) || true
-    fi
+    local latest_mod
+    latest_mod="$(last_changed "$skill_dir")"
 
     if [[ -n "$latest_mod" ]]; then
       local age_days=$(( (now - latest_mod) / 86400 ))
@@ -144,7 +153,7 @@ detect_uncommitted() {
 detect_missing_skillmd() {
   log "Checking for missing SKILL.md..."
   local skills_dir="$PROJECT_ROOT/skills"
-  [[ -d "$skills_dir" ]] || return
+  [[ -d "$skills_dir" ]] || return 0
 
   for skill_dir in "$skills_dir"/*/; do
     [[ -d "$skill_dir" ]] || continue
@@ -163,24 +172,29 @@ detect_missing_skillmd() {
 detect_stale_branches() {
   log "Checking for stale unmerged branches..."
   if ! cd "$PROJECT_ROOT" 2>/dev/null || ! git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
-    return
+    return 0
   fi
 
-  local main_branch
-  main_branch=$(git symbolic-ref refs/remotes/origin/HEAD 2>/dev/null | sed 's@^refs/remotes/origin/@@' || echo "main")
+  # The remote's default branch, or the first of these that exists where origin/HEAD is unset
+  local main_ref main_branch ref
+  main_ref=$(git symbolic-ref -q --short refs/remotes/origin/HEAD 2>/dev/null) || main_ref=""
+  for ref in origin/main origin/master main master; do
+    [[ -n "$main_ref" ]] && break
+    git rev-parse -q --verify "$ref^{commit}" >/dev/null 2>&1 && main_ref="$ref"
+  done
+  if [[ -z "$main_ref" ]]; then
+    log "  No default branch found, skipped"
+    return 0
+  fi
+  main_branch="${main_ref#origin/}"
 
   local now
   now=$(date +%s)
 
-  # List local branches not yet merged into main
-  while IFS= read -r branch; do
-    [[ -z "$branch" ]] && continue
-    branch="$(echo "$branch" | sed 's/^[*+ ]*//')"
-    [[ "$branch" == "$main_branch" ]] && continue
-
-    local last_commit_epoch
-    last_commit_epoch=$(git log -1 --format='%ct' "$branch" 2>/dev/null || true)
-    [[ -z "$last_commit_epoch" ]] && continue
+  # Local branches not yet merged into the default branch
+  local last_commit_epoch branch
+  while read -r last_commit_epoch branch; do
+    [[ -z "$branch" || "$branch" == "$main_branch" ]] && continue
 
     local age_days=$(( (now - last_commit_epoch) / 86400 ))
     if (( age_days >= 30 )); then
@@ -189,12 +203,12 @@ detect_stale_branches() {
       elif (( age_days >= 90  )); then score=40
       else                             score=30
       fi
-      emit "stale-branch-$(echo "$branch" | tr '/' '-')" "detect_stale_branches" \
+      emit "stale-branch-${branch//\//-}" "detect_stale_branches" \
         "Branch '${branch}' is ${age_days} days old" \
         "Unmerged branch last committed ${age_days} days ago. Consider merging or deleting." \
         "$score"
     fi
-  done < <(git branch --no-merged "$main_branch" 2>/dev/null || true)
+  done < <(git for-each-ref --no-merged "$main_ref" --format='%(committerdate:unix) %(refname:short)' refs/heads 2>/dev/null)
 }
 
 # ─── Run all detectors (each wrapped for safety) ─────────────────────

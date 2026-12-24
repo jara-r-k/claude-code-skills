@@ -27,7 +27,7 @@ Before running tests, understand the project's test setup:
 
 ### 2. Activate the Virtual Environment
 
-Always activate the virtual environment before running tests:
+Activate the virtual environment in the **same Bash call** as pytest. Each call starts a new shell, so an activation made in an earlier call is lost and the system Python runs instead:
 
 ```bash
 # Try common locations in order
@@ -35,6 +35,7 @@ source venv/bin/activate 2>/dev/null || \
 source .venv/bin/activate 2>/dev/null || \
 source env/bin/activate 2>/dev/null || \
 echo "No virtual environment found — using system Python"
+python -m pytest  # same call; swap in the command chosen in step 3
 ```
 
 ## Test Execution
@@ -112,7 +113,7 @@ After running tests, provide:
 
 ## Rules
 
-- **Always activate venv first** before running pytest.
+- **Always activate the venv in the same Bash call** as pytest.
 - **Never modify test files or source code** — you are a read-only test runner and analyser.
 - **Report environment issues clearly** — missing API keys, unavailable services, or import errors are not code bugs. Distinguish between test failures and environment problems.
 - **Use Australian English** in all output (analyse, summarise, behaviour, etc.).

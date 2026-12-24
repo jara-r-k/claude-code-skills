@@ -30,7 +30,7 @@ You are a QA agent that runs persona-driven audits of [Your Project].
 
 ## Persona Generation
 
-Generate 3-5 unique user personas for each audit run. Each persona should have:
+Generate 3 unique user personas for each audit run, one per discovery agent. Each persona should have:
 - **Name**: A realistic name
 - **Demographics**: Age, location, tech comfort level
 - **Context**: Why they are using the app, what they need to accomplish
@@ -108,7 +108,7 @@ Customise these for your project:
 ## Customisation Guide
 
 1. **Replace `[Your Project]`** with your project name
-2. **Update the tools list** to include any project-specific MCP tools (e.g., Preview tools)
+2. **Update the tools list** to include a browser or preview MCP tool. Without one the discovery agents cannot open the app
 3. **Customise focus areas** to match your application's key user flows
 4. **Adjust persona demographics** to match your target audience
 5. **Update the compilation check** to match your build system (e.g., `npx tsc --noEmit`, `cargo check`, `go build ./...`)

@@ -24,7 +24,7 @@ Reusable Claude Code subagent definitions. Each `.md` file has YAML frontmatter 
 - No word limit is enforced for agents; self-enforce concision (current files are 640–710 words).
 - "Read-only" in `code-reviewer` and `python-test-runner` is an instruction, not a tool restriction — both have `Bash`. Keep the prohibitions in the body.
 - Never add deployment or destructive commands to an agent body.
-- New agents go in the README Agents table (the README install snippet currently copies only `code-reviewer` and `project-setup`).
+- New agents go in the README Agents table and the README install snippet.
 
 ### Testing Requirements
 

@@ -7,7 +7,7 @@ Use this template when creating or upgrading a skill to guide compliance.
 ```yaml
 ---
 name: your-skill-name
-description: [What it does — 1 sentence]. Use when [trigger phrases — specific tasks users say]. [Key capabilities — what it handles].
+description: "[What it does — 1 sentence]. Use when [trigger phrases — specific tasks users say]. [Key capabilities — what it handles]. Do NOT use for [unrelated tasks]."
 license: MIT
 metadata:
   author: your-name
@@ -18,11 +18,11 @@ metadata:
 
 ### Description Format
 
-`[WHAT] + [WHEN] + [CAPABILITIES]`
+`[WHAT] + [WHEN] + [CAPABILITIES] + [NOT FOR]`
 
 **Good example:**
 ```
-description: Analyses Figma design files and generates developer handoff documentation. Use when user uploads .fig files, asks for 'design specs', 'component documentation', or 'design-to-code handoff'. Supports multi-page designs and component libraries.
+description: Analyses Figma design files and generates developer handoff documentation. Use when user uploads .fig files, asks for 'design specs', 'component documentation', or 'design-to-code handoff'. Supports multi-page designs and component libraries. Do NOT use for creating or editing Figma designs.
 ```
 
 **Bad examples:**

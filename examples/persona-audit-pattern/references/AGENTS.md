@@ -30,7 +30,7 @@ Template for the project-specific agent the persona-audit skill hands off to. It
 
 ### Common Patterns
 
-- Personas: the template generates 3–5 (name, demographics, context, constraints, goal) but spawns only 3 discovery agents, one persona each — personas 4–5 go unused unless agents are added.
+- Personas: 3 (name, demographics, context, constraints, goal), one per discovery agent. Raise both numbers together.
 - Phase 1: 3 parallel discovery agents grading issues Critical/High/Medium/Low. Phase 2: 2 verification agents marking each CONFIRMED or FALSE POSITIVE. Phase 3: up to 3 fix agents working through confirmed issues. Phase 4: report.
 - Default focus areas: `mobile` (375px), `accessibility`, `onboarding`, `edge-case`, `performance`.
 - Changes stay local — never push from inside the audit.

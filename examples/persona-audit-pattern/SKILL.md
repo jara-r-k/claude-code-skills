@@ -1,10 +1,11 @@
 ---
 name: persona-audit
 description: Run a randomised persona-based UX audit of your application. Use when asked to 'audit', 'test personas', 'run a UX check', 'QA the app', 'persona audit', or 'test the app with fake users'. Generates unique user personas, discovers bugs and UX issues via agent teams, verifies them, implements fixes, and verifies fixes work. Do NOT use for non-web projects, general manual testing, deployment tasks, or code reviews.
+license: MIT
 user-invocable: true
 metadata:
   author: your-name
-  version: 1.0.0
+  version: 1.0.1
 ---
 
 # Persona Audit
@@ -24,17 +25,17 @@ Before using this skill, update the following in your copy:
 
 ### Step 1: Locate the Agent Skill
 
-The agent definition should be at:
+The agent definition should be at `AGENT_PATH`, for example:
 `PROJECT_PATH/.claude/agents/your-persona-audit-agent.md`
 
 Create this file using the template in `references/agent-template.md`.
 
 ### Step 2: Pass Arguments
 
-If the user provides a focus area (e.g., `/persona-audit mobile`), pass it through to the agent. If no focus area is specified, use date-based randomisation to select from your configured focus areas:
+If the user provides a focus area (e.g., `/persona-audit mobile`), pass it through to the agent. If no focus area is specified, rotate by date through your configured focus areas:
 
 ```
-focus_index = (day_of_month) % len(FOCUS_AREAS)
+focus_index = day_of_year % len(FOCUS_AREAS)
 ```
 
 ### Step 3: Expected Outputs

@@ -11,7 +11,7 @@ Structured pull-request review through the `gh` CLI. Six steps: read PR context 
 
 | File | Description |
 |------|-------------|
-| `SKILL.md` | `gh` command catalogue, six-step methodology, review template (Overview, Positives, Findings, Test Coverage, Verdict), error table (PR not found, no permissions, diffs > 1,000 lines, failing CI), three examples, `## Important` rules. v1.0.0, ~1,000 words |
+| `SKILL.md` | `gh` command catalogue, six-step methodology, review template (Overview, Positives, Findings, Test Coverage, Verdict), error table (PR not found, no permissions, diffs > 1,000 lines, failing CI), three examples, `## Important` rules. ~1,100 words |
 
 ## For AI Agents
 
@@ -21,8 +21,6 @@ Structured pull-request review through the `gh` CLI. Six steps: read PR context 
 - Security findings are always Critical; performance findings are Critical if they have production impact, otherwise Suggestion.
 - The template requires at least one Positive.
 - `agents/code-reviewer.md` covers similar ground with a different scale (Critical/High/Medium/Low/Nit, empty sections omitted). That omit-empty rule belongs to the agent, not this skill.
-- The catalogue lists `gh pr review <number>` bare; actually submitting needs `--approve`, `--request-changes`, or `--comment` (the last two with `--body`).
-- Example 2 hard-codes `--base main`; repos on another default branch (this one uses `master`) need the base adjusted.
 - Bump `metadata.version` on any change to the methodology or output format.
 
 ### Testing Requirements

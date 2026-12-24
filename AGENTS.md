@@ -7,7 +7,7 @@ Canonical instructions for this project, for every agent and provider. `CLAUDE.m
 
 ## Purpose
 
-Public (MIT) repository of reusable Claude Code skills, agents, and example templates. Published content is Markdown only: skills are `SKILL.md` files Claude Code loads by trigger phrase, agents are YAML-fronted `.md` subagent definitions, and examples are copy-and-customise templates. There is no build step and no package manifest. The only executable code is the CI validator (inline Bash in `.github/workflows/validate-skills.yml`) and `scripts/attention-check.sh`, a health scanner consumed by the `~/projects` Attention Hub.
+Public (MIT) repository of reusable Claude Code skills, agents, and example templates. Published content is Markdown only: skills are `SKILL.md` files Claude Code loads by trigger phrase, agents are YAML-fronted `.md` subagent definitions, and examples are copy-and-customise templates. There is no build step and no package manifest. The only executable code is the CI validator (inline Bash in `.github/workflows/validate-skills.yml`) and `scripts/attention-check.sh`, a health scanner consumed by the `~/projects` Attention Hub, with its test.
 
 ## Key Files
 
@@ -17,7 +17,7 @@ Public (MIT) repository of reusable Claude Code skills, agents, and example temp
 | `README.md` | Public docs — skills/agents/examples tables, install commands, MCP requirements, CI summary |
 | `LICENSE` | MIT licence |
 | `.gitignore` | Ignores `.omc/`, `.claude/`, `.DS_Store`, and secret-bearing patterns (`.env*`, `*.pem`, `*.key`, `credentials.json`, …) |
-| `.claudeignore` | Claude Code context exclusions (generic Node/build/log/env patterns; header comment mislabels the repo as TypeScript/Node) |
+| `.claudeignore` | Claude Code context exclusions (generic Node/build/log/env patterns) |
 
 ## Subdirectories
 
@@ -26,7 +26,7 @@ Public (MIT) repository of reusable Claude Code skills, agents, and example temp
 | `skills/` | Published skills, one kebab-case directory each (see `skills/AGENTS.md`) |
 | `agents/` | Subagent definition files (see `agents/AGENTS.md`) |
 | `examples/` | Adaptation templates with placeholders (see `examples/AGENTS.md`) |
-| `scripts/` | `attention-check.sh` — Attention Hub scanner, not used by CI (see `scripts/AGENTS.md`) |
+| `scripts/` | `attention-check.sh` — Attention Hub scanner, and `test-attention-check.sh`; not used by CI (see `scripts/AGENTS.md`) |
 | `.github/` | GitHub Actions CI (see `.github/AGENTS.md`) |
 | `.claude/` | Optional gitignored local configuration; contents vary by checkout. |
 | `.omc/` | Gitignored oh-my-claudecode session state. Generated — do not edit or document |
@@ -50,7 +50,7 @@ Public (MIT) repository of reusable Claude Code skills, agents, and example temp
   `awk '/^        run: \|/{f=1;next} f' .github/workflows/validate-skills.yml | sed 's/^          //' | bash`
 - Hard failures: no `---` on line 1, missing or non-kebab `name:`, missing `description:`, description > 1024 chars or containing `<`/`>`, file > 5,000 words (whole file incl. frontmatter). Missing `## Error…`/`## Troubleshoot…` and `## Example…` headings only warn.
 - Agents are checked only for the `---` delimiter and a non-empty `name:`; `references/` files are never validated.
-- `scripts/`: `bash scripts/attention-check.sh 2>/dev/null | python3 -m json.tool`.
+- `scripts/`: `bash scripts/test-attention-check.sh`.
 
 ### Common Patterns
 

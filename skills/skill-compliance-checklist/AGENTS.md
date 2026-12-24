@@ -11,7 +11,7 @@ Meta-skill that audits `SKILL.md` files against Anthropic's "Complete Guide to B
 
 | File | Description |
 |------|-------------|
-| `SKILL.md` | Five-step audit (identify → structural check → content check → report table → recommend fixes), troubleshooting for upload/trigger/instruction problems, three invocation examples. v1.1.0, ~580 words |
+| `SKILL.md` | Five-step audit (identify → structural check → content check → report table → recommend fixes), troubleshooting for upload/trigger/instruction problems, three invocation examples. ~600 words |
 | `references/compliance-template.md` | Frontmatter and body templates, progressive-disclosure levels, trigger/functional/performance test checklists |
 | `references/guide-patterns.md` | The guide's five skill patterns and three use-case categories |
 
@@ -26,7 +26,7 @@ Meta-skill that audits `SKILL.md` files against Anthropic's "Complete Guide to B
 ### Working In This Directory
 
 - Step 1 scans only `~/.claude/skills/*/SKILL.md`, `~/.claude/scheduled-tasks/*/SKILL.md`, `.claude/agents/*.md`, and user-given paths. `--all` therefore never reaches this repo's `skills/` or `examples/` — pass explicit paths, e.g. `/skill-compliance-checklist skills/gmail-workflow/SKILL.md`.
-- The 12-row table in Step 4 is the canonical criteria list. Changing a criterion is a functional change: bump `metadata.version` (currently 1.1.0) and keep `references/compliance-template.md` consistent.
+- The 12-row table in Step 4 is the canonical criteria list. Changing a criterion is a functional change: bump `metadata.version` and keep `references/compliance-template.md` consistent.
 - Its error-handling section is `## Error Handling`, which satisfies the CI heading check and the in-house compliance lint's literal `^## Error Handling` grep (renamed from `## Troubleshooting` on 2026-05-10).
 - Several criteria go beyond CI (no "claude"/"anthropic" in the name, no hard-coded IDs, `## Important`/`## Critical` headers); CI enforces only the frontmatter, description, and word-count rows.
 
