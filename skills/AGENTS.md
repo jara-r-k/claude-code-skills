@@ -23,7 +23,7 @@ The published Claude Code skills. Each skill is a kebab-case directory containin
 - Directory names are kebab-case and each must contain a file named exactly `SKILL.md` (`scripts/attention-check.sh` scores a skill directory without one at 75).
 - Frontmatter: CI requires `name` (kebab-case) and a single-line `description` (≤ 1024 chars, no `<`/`>`). Repo convention adds `license: MIT` and `metadata` (`author`, `version`, optional `mcp-server`/`based-on`). `user-invocable` is set explicitly only on the checklist (`true`).
 - Descriptions follow WHAT + WHEN + negative triggers ("Do NOT use for…").
-- Bump `metadata.version` on every functional change (all at 1.0.0 except the checklist at 1.1.0).
+- Bump `metadata.version` on every functional change.
 - If a SKILL.md nears 5,000 words (largest today: `figma-handoff`, ~1,100), move detail into `references/`.
 - Audit with explicit paths: `/skill-compliance-checklist skills/{name}/SKILL.md` — `--all` does not scan this repo.
 - New or renamed skills also need the README Skills table updated.

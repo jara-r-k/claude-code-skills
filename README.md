@@ -40,11 +40,13 @@ Templates you can adapt for your own projects.
 Copy any skill folder into your Claude Code skills directory:
 
 ```bash
+mkdir -p ~/.claude/skills
+
 # Install a single skill
 cp -r skills/skill-compliance-checklist ~/.claude/skills/
 
 # Install all skills
-cp -r skills/* ~/.claude/skills/
+for s in skills/*/; do cp -r "${s%/}" ~/.claude/skills/; done
 ```
 
 ### Agents
@@ -52,9 +54,12 @@ cp -r skills/* ~/.claude/skills/
 Copy agent files into your global or project-level agents directory:
 
 ```bash
+mkdir -p ~/.claude/agents
+
 # Global agents (available in all projects)
 cp agents/code-reviewer.md ~/.claude/agents/
 cp agents/project-setup.md ~/.claude/agents/
+cp agents/python-test-runner.md ~/.claude/agents/
 
 # Project-level agents (available in one project)
 cp agents/code-reviewer.md your-project/.claude/agents/
@@ -65,7 +70,7 @@ cp agents/code-reviewer.md your-project/.claude/agents/
 Copy the example into your project and customise:
 
 ```bash
-# Copy the persona audit template
+# Copy the persona audit template. The target must not exist yet: cp would nest the copy inside it
 cp -r examples/persona-audit-pattern ~/.claude/skills/persona-audit
 
 # Then edit SKILL.md and references/agent-template.md
@@ -102,8 +107,10 @@ All skills and agents are designed to be forked and customised:
 Every skill in this repo passes the [skill-compliance-checklist](skills/skill-compliance-checklist/) audit, which validates against Anthropic's official guide. Run it on your own skills:
 
 ```
-/skill-compliance-checklist --all
+/skill-compliance-checklist path/to/your-skill/SKILL.md
 ```
+
+`--all` audits what is installed in `~/.claude/skills/` and `~/.claude/scheduled-tasks/`, plus the project's `.claude/agents/`.
 
 ## CI/CD Validation
 

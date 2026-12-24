@@ -11,7 +11,7 @@ Companion skill for the Figma MCP server that turns a Figma frame or component i
 
 | File | Description |
 |------|-------------|
-| `SKILL.md` | Nine-tool Figma MCP catalogue, five-step workflow, error table (invalid URL, MCP disconnected, no Code Connect mappings, thin design context, unknown stack), three examples, `## Important` rules. v1.0.0, `mcp-server: figma`, ~1,100 words (largest skill in the repo) |
+| `SKILL.md` | Nine-tool Figma MCP catalogue, five-step workflow, error table (invalid URL, MCP disconnected, no Code Connect mappings, thin design context, unknown stack), three examples, `## Important` rules. `mcp-server: figma`, ~1,100 words (largest skill in the repo) |
 
 ## For AI Agents
 
@@ -29,7 +29,7 @@ Companion skill for the Figma MCP server that turns a Figma frame or component i
 
 ### Common Patterns
 
-- URL form: `figma.com/design/<file_key>/<name>?node-id=<node_id>`. Browser URLs usually encode the node as `42-100`, while the skill's example and the API use `42:100` — normalise when parsing.
+- URL form: `figma.com/design/<file_key>/<name>?node-id=<node_id>`. Browser URLs encode the node as `42-100`, the API uses `42:100`: Step 1 converts it.
 - Order: `get_screenshot` first for a visual reference, then structured extraction, then `get_code_connect_map` to find reusable mappings.
 - Every generated component needs semantic HTML, ARIA attributes, and keyboard support.
 

@@ -26,8 +26,7 @@ Template for a persona-driven UX audit skill. The skill hands off to a project-s
 
 - Placeholders stay generic here; fill them in only in the project copy.
 - Frontmatter `name` (`persona-audit`) differs from the folder name. The README installs with `cp -r examples/persona-audit-pattern ~/.claude/skills/persona-audit`; if that directory already exists (e.g. an existing `persona-audit` skill), `cp -r` nests the copy one level down, where Claude Code will not load it. Choose an unused target and match `name` to it.
-- The frontmatter has no `license: MIT`, unlike the repo convention (CI does not check it).
-- Focus selection with no argument: `focus_index = (day_of_month) % len(FOCUS_AREAS)` — a deterministic daily rotation, not randomisation.
+- Focus selection with no argument: `focus_index = day_of_year % len(FOCUS_AREAS)` — a deterministic daily rotation, not randomisation.
 
 ### Testing Requirements
 

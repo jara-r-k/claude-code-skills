@@ -4,7 +4,7 @@ description: Design-to-code handoff workflow using Figma MCP — extract design 
 license: MIT
 metadata:
   author: jara-r-k
-  version: 1.0.0
+  version: 1.0.1
   mcp-server: figma
 ---
 
@@ -34,7 +34,7 @@ Follow these steps in order for every Figma-to-code handoff.
 
 #### Step 1: Extract Design Context via Figma MCP
 
-1. Parse the Figma URL to extract the file key and node ID.
+1. Parse the Figma URL to extract the file key and node ID. Browser URLs write the node ID with a hyphen (`42-100`); the tools use a colon (`42:100`), so convert it.
 2. Use `get_screenshot` to capture a visual reference of the target frame or component.
 3. Use `get_design_context` to extract:
    - Layout structure (auto-layout direction, spacing, padding, alignment)
@@ -97,9 +97,9 @@ Follow these steps in order for every Figma-to-code handoff.
 
 ## Examples
 
-### "Build this page from figma.com/design/abc123/MyApp?node-id=42:100"
+### "Build this page from figma.com/design/abc123/MyApp?node-id=42-100"
 
-1. Extract file key `abc123` and node ID `42:100` from the URL.
+1. Extract file key `abc123` and node ID `42:100` (written `42-100` in the URL).
 2. Capture screenshot and extract design context.
 3. Analyse the project — identify it as a Next.js project using CSS Modules.
 4. Map Figma tokens to the project's `styles/tokens.css` variables.

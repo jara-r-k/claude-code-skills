@@ -11,7 +11,7 @@ Reference material for the skill-compliance-checklist skill, kept out of `SKILL.
 
 | File | Description |
 |------|-------------|
-| `compliance-template.md` | Frontmatter template, description formula `[WHAT] + [WHEN] + [CAPABILITIES]` with good/bad examples, body template (Instructions / Error Handling / Examples / Important), progressive-disclosure checklist (Levels 1–3), trigger/functional/performance test checklists |
+| `compliance-template.md` | Frontmatter template, description formula `[WHAT] + [WHEN] + [CAPABILITIES] + [NOT FOR]` with good/bad examples, body template (Instructions / Error Handling / Examples / Important), progressive-disclosure checklist (Levels 1–3), trigger/functional/performance test checklists |
 | `guide-patterns.md` | Five patterns (sequential workflow orchestration, multi-MCP coordination, iterative refinement, context-aware tool selection, domain-specific intelligence) and three use-case categories (Document & Asset Creation, Workflow Automation, MCP Enhancement) — listed separately, not mapped to each other |
 
 ## For AI Agents
