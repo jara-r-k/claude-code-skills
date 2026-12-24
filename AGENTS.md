@@ -120,7 +120,7 @@ Agents use YAML frontmatter with `name`, `model` (Sonnet default), and `tools` l
 
 ## Gotchas & Failure Modes
 
-1. **Description > 1024 chars** — CI fails silently-ish. Check length before pushing.
+1. **Description > 1024 chars** — CI prints `FAIL: Description is N chars (max 1024)` and exits 1, but reads only the first line, so a block description (`description: |`) escapes the check. Check length before pushing.
 2. **XML angle brackets in description** — `<tool>` in description field breaks parsing. Use backticks in body, never in frontmatter description.
 3. **Non-kebab-case names** — CI rejects uppercase, underscores, spaces in `name:` field.
 4. **Word count creep** — Skills over 5,000 words fail CI. Split into skill + references/ if approaching limit.
